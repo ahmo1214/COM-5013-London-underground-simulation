@@ -21,7 +21,8 @@ class TestEdgeCasesEmptyAndNull:
         assert len(hm) == 0
         assert hm.get("OXC") is None
         assert hm.contains("OXC") is False
-        assert hm.remove("OXC") is False
+        with pytest.raises(KeyError):
+         hm.remove("OXC")
 
     def test_hash_map_with_none_and_zero_values(self) -> None:
         hm: HashMap[str, object] = HashMap()
